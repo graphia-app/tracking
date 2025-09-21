@@ -56,7 +56,7 @@ try
         $earliestRow = 0;
 
     $earliestDate = date("Y-m-d", $earliestRow);
-    $defaultFromDate = date("Y-m-d", strtotime("-30 days"));
+    $defaultFromDate = date("Y-m-d", strtotime("-28 days"));
     if($defaultFromDate < $earliestDate)
         $defaultFromDate = $earliestDate;
 }
