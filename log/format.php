@@ -9,10 +9,11 @@ function percentage($count, $total, $decimals = 0)
     return round(($count * 100) / $total, $decimals);
 }
 
-function googleLuckyLink($text)
+function firstResultLink($text)
 {
-    return "<a href=\"https://www.google.com/search?q=" . urlencode($text) . "&amp;btnI\">" .
-        escape($text) . "</a>";
+    // DuckDuckGo only redirects to the result when there is no referrer
+    return "<a rel=\"noreferrer\" href=\"https://duckduckgo.com/?q=" .
+        urlencode("!ducky $text") . "\">" . escape($text) . "</a>";
 }
 
 function mailToLink($email)

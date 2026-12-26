@@ -135,8 +135,8 @@ else:
 <td><?= $statistics["count"] ?></td>
 <td><?= $numUsers ?></td>
 <td><?= round($statistics["count"] / $numUsers, 1) ?></td>
-<td><strong>Recent</strong>:<br><?= recentList($statistics["domainCounts"], "googleLuckyLink") ?></td>
-<td><strong>Overall</strong>:<br><?= summariseCounts($statistics["domainCounts"], "googleLuckyLink") ?></td>
+<td><strong>Recent</strong>:<br><?= recentList($statistics["domainCounts"], "firstResultLink") ?></td>
+<td><strong>Overall</strong>:<br><?= summariseCounts($statistics["domainCounts"], "firstResultLink") ?></td>
 <td><strong>Recent</strong>:<br><?= recentList($statistics["emailCounts"], $emailLink) ?></td>
 <td><strong>Overall</strong>:<br><?= summariseCounts($statistics["emailCounts"], $emailLink) ?></td>
 </tr>
