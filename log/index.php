@@ -9,6 +9,11 @@ function dateParameter($name, $default)
     return strtotime($date) ? $date : $default;
 }
 
+function urlWithParameter($name, $value)
+{
+    return "?" . http_build_query(array_merge($_GET, array($name => $value)));
+}
+
 $versionFilter = $_GET["version"] ?? "";
 $localeFilter = $_GET["locale"] ?? "";
 $skipDomainsText = trim($_GET["skipDomains"] ?? "");
@@ -22,7 +27,7 @@ try
     $db = database();
     $allTime = logFilter($skipDomains, $versionFilter, $localeFilter);
 
-    $earliestDate = date("Y-m-d", earliestUse($db, $allTime));
+    $earliestDate = date("Y-m-d", earliestUse($db, logFilter(array(), "", "")));
     $defaultFromDate = max($earliestDate, date("Y-m-d", strtotime("-28 days")));
     $fromDate = dateParameter("from-date", $defaultFromDate);
     $toDate = dateParameter("to-date", date("Y-m-d"));
@@ -60,7 +65,7 @@ catch(Exception $e)
 <div class="content">
 
 <nav id="auth-navbar" class="navbar sticky-top navbar-light bg-light">
-<a class="navbar-brand" href="#">Tracking Log</a>
+<a class="navbar-brand" href="?">Tracking Log</a>
 <ul class="nav nav-pills">
 <?php foreach(array_keys($products) as $product): ?>
 <li class="nav-item"><a class="nav-link btn btn-outline" href="#<?= rawurlencode($product) ?>"><?= escape($product) ?></a></li>
@@ -68,6 +73,9 @@ catch(Exception $e)
 </ul>
 
 <form class="form-inline" action="#">
+<?php foreach(array_diff_key($_GET, array_flip(array("from-date", "to-date", "skipDomains"))) as $name => $value): ?>
+<input type="hidden" name="<?= escape($name) ?>" value="<?= escape($value) ?>">
+<?php endforeach; ?>
 Date Range:
 <input class="form-control" type="date" name="from-date" min="<?= $earliestDate ?>" value="<?= escape($fromDate) ?>"> -
 <input class="form-control" type="date" name="to-date" min="<?= $earliestDate ?>" value="<?= escape($toDate) ?>">
@@ -134,7 +142,7 @@ foreach($products as $product => $statistics):
 <table class="table">
 <tr>
 <?php foreach($statistics["versions"] as $version => $versionData): ?>
-<th><a href="?version=<?= urlencode($version) ?>"><?= escape($version) ?></a> (<?= percentage($versionData["count"], $statistics["count"], 1) ?>%)</th>
+<th><a href="<?= escape(urlWithParameter("version", $version)) ?>"><?= escape($version) ?></a> (<?= percentage($versionData["count"], $statistics["count"], 1) ?>%)</th>
 <?php endforeach; ?>
 </tr>
 <tr>
@@ -151,7 +159,7 @@ foreach($products as $product => $statistics):
 <table class="table">
 <tr>
 <?php foreach(array_keys($statistics["localeCounts"]) as $locale): ?>
-<th><a href="?locale=<?= urlencode($locale) ?>"><?= escape($locale) ?></a></th>
+<th><a href="<?= escape(urlWithParameter("locale", $locale)) ?>"><?= escape($locale) ?></a></th>
 <?php endforeach; ?>
 </tr>
 <tr>
