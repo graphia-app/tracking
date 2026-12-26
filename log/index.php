@@ -36,10 +36,7 @@ try
         array("from" => strtotime($fromDate), "to" => strtotime("$toDate + 1 day")));
 
     $verifiedEmails = verifiedEmails($db);
-
-    $products = array();
-    foreach(productsByUse($db, $inRange) as $product)
-        $products[$product] = productStatistics($db, $allTime, $inRange, $product, $verifiedEmails);
+    $statistics = logStatistics($db, $allTime, $inRange, $verifiedEmails);
 }
 catch(Exception $e)
 {
@@ -50,7 +47,7 @@ catch(Exception $e)
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Tracking Log</title>
+<title>Graphia Tracking Log</title>
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
 <style>
 .highlight1 { background-color: firebrick; color: white; }
@@ -65,12 +62,7 @@ catch(Exception $e)
 <div class="content">
 
 <nav id="auth-navbar" class="navbar sticky-top navbar-light bg-light">
-<a class="navbar-brand" href="?">Tracking Log</a>
-<ul class="nav nav-pills">
-<?php foreach(array_keys($products) as $product): ?>
-<li class="nav-item"><a class="nav-link btn btn-outline" href="#<?= rawurlencode($product) ?>"><?= escape($product) ?></a></li>
-<?php endforeach; ?>
-</ul>
+<a class="navbar-brand" href="?">Graphia Tracking Log</a>
 
 <form class="form-inline" action="#">
 <?php foreach(array_diff_key($_GET, array_flip(array("from-date", "to-date", "skipDomains"))) as $name => $value): ?>
@@ -108,18 +100,17 @@ function lookupIp(ip)
 }
 </script>
 
+<?php if($statistics["count"] === 0): ?>
+<p class="p-3">No entries match these filters</p>
 <?php
-foreach($products as $product => $statistics):
+else:
     $numUsers = count($statistics["emailCounts"]);
 
-    $emailLink = function($email) use ($product, $verifiedEmails)
+    $emailLink = function($email) use ($verifiedEmails)
     {
-        return isset($verifiedEmails[$email]) ? mailToLink($email, $product) : escape($email);
+        return isset($verifiedEmails[$email]) ? mailToLink($email) : escape($email);
     };
 ?>
-<a name="<?= escape($product) ?>"></a>
-<h2><?= escape($product) ?></h2>
-
 <table class="table">
 <tr>
 <th>Count</th>
@@ -193,8 +184,7 @@ foreach($products as $product => $statistics):
 </tr>
 <?php endforeach; ?>
 </table>
-
-<?php endforeach; ?>
+<?php endif; ?>
 
 </div>
 </body>

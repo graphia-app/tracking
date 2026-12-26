@@ -15,9 +15,9 @@ function googleLuckyLink($text)
         escape($text) . "</a>";
 }
 
-function mailToLink($email, $product)
+function mailToLink($email)
 {
-    return "<a href=\"mailto:" . escape($email) . "?subject=" . rawurlencode($product) . "\">" .
+    return "<a href=\"mailto:" . escape($email) . "?subject=Graphia\">" .
         escape($email) . "</a>";
 }
 

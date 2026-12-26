@@ -1,5 +1,5 @@
 <?php
-function narrowFilter($filter, $condition, $parameters = array())
+function narrowFilter($filter, $condition, $parameters)
 {
     return array(
         "condition" => $filter["condition"] . " AND $condition",
@@ -37,12 +37,6 @@ function selectFromLog($db, $columns, $filter, $clauses = "")
 function earliestUse($db, $filter)
 {
     return (int)selectFromLog($db, "min(time)", $filter)->fetchColumn();
-}
-
-function productsByUse($db, $filter)
-{
-    return selectFromLog($db, "product", narrowFilter($filter, "product IS NOT NULL"),
-        "GROUP BY product ORDER BY COUNT(*) DESC")->fetchAll(PDO::FETCH_COLUMN);
 }
 
 // The addresses are the keys of the returned array
@@ -143,11 +137,8 @@ function userStatistics($db, $allTime, $inRange)
     }, $users);
 }
 
-function productStatistics($db, $allTime, $inRange, $product, $verifiedEmails)
+function logStatistics($db, $allTime, $inRange, $verifiedEmails)
 {
-    $allTime = narrowFilter($allTime, "product = :product", array("product" => $product));
-    $inRange = narrowFilter($inRange, "product = :product", array("product" => $product));
-
     $emails = selectFromLog($db, "lower(email)", $inRange,
         "ORDER BY time DESC")->fetchAll(PDO::FETCH_COLUMN);
 
