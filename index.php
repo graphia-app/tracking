@@ -20,7 +20,6 @@ function verifyEmail($email)
     try
     {
         $db = database();
-        $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         $select = "SELECT COUNT(address) FROM emails WHERE address = '$email'";
         $statement = $db->prepare($select);
@@ -66,7 +65,6 @@ function logEvent($ip, $email, $locale, $product, $version, $os, $time)
     try
     {
         $db = database();
-        $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         $insert = "INSERT INTO log
             (ip, email, locale, product, version, os, time)

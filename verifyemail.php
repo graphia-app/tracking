@@ -27,7 +27,6 @@ if(isset($_GET["email"]) && isset($_GET["code"]))
     $code = $_GET["code"];
 
     $db = database();
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     $insert = "UPDATE emails SET verified = 1 WHERE " .
         "address = '$email' AND code = '$code'";

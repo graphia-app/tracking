@@ -45,7 +45,6 @@ try
     $localeFilterFragment = "locale != 'C'";
 
     $db = database();
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     $select = "SELECT time FROM log WHERE $skipDomainQueryFragment AND $versionFilterFragment AND $localeFilterFragment ORDER BY time ASC LIMIT 1";
     $statement = $db->prepare($select);
