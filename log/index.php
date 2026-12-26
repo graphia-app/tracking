@@ -42,10 +42,12 @@ try
     else
         $versionFilterFragment = "1";
 
+    $localeFilterFragment = "locale != 'C'";
+
     $db = database();
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $select = "SELECT time FROM log WHERE $skipDomainQueryFragment AND $versionFilterFragment ORDER BY time ASC LIMIT 1";
+    $select = "SELECT time FROM log WHERE $skipDomainQueryFragment AND $versionFilterFragment AND $localeFilterFragment ORDER BY time ASC LIMIT 1";
     $statement = $db->prepare($select);
     $statement->execute();
     $row = $statement->fetch(PDO::FETCH_ASSOC);
@@ -102,6 +104,7 @@ try
         "WHERE time BETWEEN $fromTime AND $toTime " .
         "AND $skipDomainQueryFragment " .
         "AND $versionFilterFragment " .
+        "AND $localeFilterFragment " .
         "GROUP BY product " .
         "ORDER BY COUNT(product) DESC";
     $productStatement = $db->prepare($select);
@@ -301,6 +304,7 @@ try
         "WHERE time BETWEEN $fromTime AND $toTime " .
         "AND $skipDomainQueryFragment " .
         "AND $versionFilterFragment " .
+        "AND $localeFilterFragment " .
         "GROUP BY product " .
         "ORDER BY COUNT(product) DESC";
     $productStatement = $db->prepare($select);
@@ -333,6 +337,7 @@ try
             "WHERE time BETWEEN $fromTime AND $toTime " .
             "AND $skipDomainQueryFragment " .
             "AND $versionFilterFragment " .
+            "AND $localeFilterFragment " .
             "AND product = \"$product\" " .
             "ORDER BY time DESC";
         $emailStatement = $db->prepare($select);
@@ -399,6 +404,7 @@ try
         $select = "SELECT email, lower(email), min(time) FROM log " .
             "WHERE $skipDomainQueryFragment " .
             "AND $versionFilterFragment " .
+            "AND $localeFilterFragment " .
             "AND product = \"$product\" " .
             "GROUP BY email";
         $emailStatement = $db->prepare($select);
@@ -451,7 +457,8 @@ try
             "WHERE time BETWEEN $fromTime AND $toTime " .
             "AND product = '$product'" .
             "AND $skipDomainQueryFragment" .
-            "AND $versionFilterFragment ";
+            "AND $versionFilterFragment " .
+            "AND $localeFilterFragment ";
         $versionStatement = $db->prepare($select);
         $versionStatement->execute();
 
@@ -567,6 +574,7 @@ try
             "AND product = '$product'" .
             "AND $skipDomainQueryFragment " .
             "AND $versionFilterFragment " .
+            "AND $localeFilterFragment " .
             "GROUP BY locale";
         $localeStatement = $db->prepare($select);
         $localeStatement->execute();
@@ -621,6 +629,7 @@ try
             "AND product = '$product'" .
             "AND $skipDomainQueryFragment " .
             "AND $versionFilterFragment " .
+            "AND $localeFilterFragment " .
             "GROUP BY email " .
             "ORDER BY max(time) DESC";
         $statement = $db->prepare($select);
