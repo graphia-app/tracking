@@ -29,8 +29,10 @@ if(isset($_GET["email"]) && isset($_GET["code"]))
     $db = database();
 
     $insert = "UPDATE emails SET verified = 1 WHERE " .
-        "address = '$email' AND code = '$code'";
+        "address = :address AND code = :code";
     $statement = $db->prepare($insert);
+    $statement->bindParam(':address', $email);
+    $statement->bindParam(':code', $code);
     $statement->execute();
     $rowsAffected = $statement->rowCount();
 

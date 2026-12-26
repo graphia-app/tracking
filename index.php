@@ -21,8 +21,9 @@ function verifyEmail($email)
     {
         $db = database();
 
-        $select = "SELECT COUNT(address) FROM emails WHERE address = '$email'";
+        $select = "SELECT COUNT(address) FROM emails WHERE address = :address";
         $statement = $db->prepare($select);
+        $statement->bindParam(':address', $email);
         $statement->execute();
         $row = $statement->fetch(PDO::FETCH_ASSOC);
 
