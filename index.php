@@ -48,7 +48,7 @@ function verifyEmail($email)
         $headers .= "Reply-To: Graphia <info@graphia.app>\r\n";
         $headers .= 'X-Mailer: PHP/' . phpversion();
 
-        $link = baseUrl() . "/verifyemail.php?email=$email&code=$code";
+        $link = baseUrl() . "/verifyemail.php?email=" . urlencode($email) . "&code=$code";
         $body = file_get_contents("email/template.html");
         $body = str_replace("__VERIFY_LINK__", $link, $body);
         $body = wordwrap($body);
