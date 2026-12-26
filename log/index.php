@@ -10,6 +10,7 @@ function dateParameter($name, $default)
 }
 
 $versionFilter = $_GET["version"] ?? "";
+$localeFilter = $_GET["locale"] ?? "";
 $skipDomainsText = trim($_GET["skipDomains"] ?? "");
 $skipDomains = preg_split("/[\s,]+/", $skipDomainsText, -1, PREG_SPLIT_NO_EMPTY);
 
@@ -19,7 +20,7 @@ if(!isset($_GET["noSkip"]))
 try
 {
     $db = database();
-    $allTime = logFilter($skipDomains, $versionFilter);
+    $allTime = logFilter($skipDomains, $versionFilter, $localeFilter);
 
     $earliestDate = date("Y-m-d", earliestUse($db, $allTime));
     $defaultFromDate = max($earliestDate, date("Y-m-d", strtotime("-28 days")));
@@ -150,7 +151,7 @@ foreach($products as $product => $statistics):
 <table class="table">
 <tr>
 <?php foreach(array_keys($statistics["localeCounts"]) as $locale): ?>
-<th><?= escape($locale) ?></th>
+<th><a href="?locale=<?= urlencode($locale) ?>"><?= escape($locale) ?></a></th>
 <?php endforeach; ?>
 </tr>
 <tr>

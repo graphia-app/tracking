@@ -7,7 +7,7 @@ function narrowFilter($filter, $condition, $parameters = array())
     );
 }
 
-function logFilter($skipDomains, $version)
+function logFilter($skipDomains, $version, $locale)
 {
     $filter = array("condition" => "locale != 'C'", "parameters" => array());
 
@@ -19,6 +19,9 @@ function logFilter($skipDomains, $version)
 
     if($version !== "")
         $filter = narrowFilter($filter, "version LIKE :version", array("version" => "%$version%"));
+
+    if($locale !== "")
+        $filter = narrowFilter($filter, "locale = :locale", array("locale" => $locale));
 
     return $filter;
 }
