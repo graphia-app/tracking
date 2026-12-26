@@ -14,6 +14,11 @@ function urlWithParameter($name, $value)
     return "?" . http_build_query(array_merge($_GET, array($name => $value)));
 }
 
+function urlWithoutParameter($name)
+{
+    return "?" . http_build_query(array_diff_key($_GET, array($name => "")));
+}
+
 $versionFilter = $_GET["version"] ?? "";
 $localeFilter = $_GET["locale"] ?? "";
 $skipDomainsText = trim($_GET["skipDomains"] ?? "");
@@ -63,6 +68,13 @@ catch(Exception $e)
 
 <nav id="auth-navbar" class="navbar sticky-top navbar-light bg-light">
 <a class="navbar-brand" href="?">Graphia Tracking Log</a>
+<div>
+<?php foreach(array("version" => $versionFilter, "locale" => $localeFilter) as $name => $value): ?>
+<?php if($value !== ""): ?>
+<a class="btn btn-sm btn-outline-primary" title="Remove <?= $name ?> filter" href="<?= escape(urlWithoutParameter($name)) ?>"><?= escape($value) ?> &times;</a>
+<?php endif; ?>
+<?php endforeach; ?>
+</div>
 
 <form class="form-inline" action="#">
 <?php foreach(array_diff_key($_GET, array_flip(array("from-date", "to-date", "skipDomains"))) as $name => $value): ?>
